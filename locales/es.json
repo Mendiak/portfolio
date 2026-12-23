@@ -72,6 +72,12 @@
       "paragraph1": "Un catálogo interactivo de patrones UX engañosos: dark patterns, interfaces manipuladoras y mecanismos persuasivos usados para influir en decisiones online. Construido con Next.js 16, TypeScript y Tailwind CSS.",
       "paragraph2": "Incluye 42 patrones documentados en 10 categorías con especímenes interactivos y un TrapRevealer, niveles de toxicidad, desgloses psicológicos, alternativas éticas por patrón, búsqueda y filtrado por categorías, y un MetaToast educativo. Completamente bilingüe (EN/ES).",
       "link": "Ver Proyecto"
+    },
+    "espacio_oteiza": {
+      "title": "Espacio Oteiza: mapa interactivo de la obra de Jorge Oteiza",
+      "paragraph1": "Un archivo espacial interactivo que explora las obras públicas, intervenciones y proyectos no realizados del escultor vasco Jorge Oteiza. Construido con Next.js, TypeScript y MapLibre GL.",
+      "paragraph2": "Incluye un mapa interactivo en 3D, filtros por territorio, espacialidad y material (acero, hierro, piedra, bronce), fichas detalladas de cada obra con contexto histórico y una interfaz trilingüe (ES/EN/EU).",
+      "link": "Ver Proyecto"
     }
   },
   "the_lab": {

@@ -72,6 +72,12 @@
       "paragraph1": "An interactive catalogue of deceptive UX patterns: dark patterns, manipulative interfaces, and persuasive mechanisms used to influence decisions online. Built with Next.js 16, TypeScript, and Tailwind CSS.",
       "paragraph2": "Features 42 documented patterns across 10 categories with interactive live specimens and a TrapRevealer overlay, toxicity ratings, psychological breakdowns, ethical alternatives per pattern, search and category filtering, and a MetaToast educational overlay. Fully bilingual (EN/ES).",
       "link": "View Project"
+    },
+    "espacio_oteiza": {
+      "title": "Espacio Oteiza: Interactive Map of Jorge Oteiza's Work",
+      "paragraph1": "An interactive spatial archive exploring the public works, interventions and unrealized projects of Basque sculptor Jorge Oteiza. Built with Next.js, TypeScript and MapLibre GL.",
+      "paragraph2": "Features a 3D interactive map, filters by territory, spatiality and material (steel, iron, stone, bronze), detailed artwork panels with historical context, and a trilingual interface (ES/EN/EU).",
+      "link": "View Project"
     }
   },
   "the_lab": {
