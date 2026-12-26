@@ -13,8 +13,8 @@
     "contact": "CONTACT"
   },
   "hero": {
-    "text": "I design and develop for the web",
-    "tagline": "Personal projects, built with care"
+    "text": "I'm Mikel. I design and build for the web",
+    "tagline": "Frontend developer & UX designer in Barcelona. Personal projects, built with care."
   },
   "about": {
     "title": "About Me",
@@ -24,103 +24,116 @@
     "profile_pic_alt": "Mikel Aramendia, frontend developer and UX designer in Barcelona",
     "location": "El Maresme, Barcelona",
     "paragraph1": "Hi, I'm Mikel. My path to the web wasn't a straight line: I came from business studies, and before code there was graffiti, skateboarding, photography, electronic music, and watercolor. Each one taught me something about composition and the craft of making things.",
-    "paragraph2": "Today I design and develop web projects focused on simplicity, usability, and a clear experience. I care about how visual design, interaction, and small details shape the way people use a product.",
-    "paragraph3": "I also hold the Google UX Design Certificate, which reinforced my human-centered approach. This portfolio brings together personal projects, experiments, and continuous learning."
+    "paragraph2": "Today I design and build web projects where simplicity comes first and things work the way people expect. I care about how interaction, typography and small details shape the way a product feels.",
+    "paragraph3": "I also hold the Google UX Design Certificate, which gave me a method to go with what I'd learned by making things. This portfolio is where I collect what I've built and what I'm still figuring out."
   },
   "projects": {
     "title": "Projects",
-    "intro": "These are some of the web projects I've built for fun, learning, or just to see if I could. Each one taught me something new and gave me a chance to experiment with different ideas and technologies.",
-    "open_source": "Open Source",
+    "intro": "These are some of the web projects I've built for fun, to learn, or just to see if I could. Each one taught me something and gave me room to experiment.",
+    "open_source": "View code",
     "pulse_roots": {
       "title": "PulseRoots: Interactive Electronic Music Genre Explorer",
-      "paragraph1": "An interactive visualization of electronic music's evolution. Built with Astro and D3.js v6, it maps the complex web of genres and subgenres into an explorable hierarchical tree.",
-      "paragraph2": "Features three visualization modes (tree, radial, and history timeline), embedded Spotify track previews, 107 curated music history milestones from 1897 to 2024, and bilingual EN/ES support.",
-      "link": "View Project"
+      "paragraph1": "An interactive map of how electronic music evolved, from Ambient and Techno to House. Pick a genre family and follow its branches down the tree.",
+      "paragraph2": "Switch between three views — tree, radial and a timeline of 107 milestones from 1897 to 2024 — and preview tracks from Spotify as you go.",
+      "link": "View project",
+      "context": "PulseRoots"
     },
     "drake": {
       "title": "Drake Equation Visualizer",
-      "paragraph1": "An interactive 3D visualization of the Drake Equation that estimates the number of extraterrestrial civilizations in the Milky Way. Built with Three.js, Chart.js, and vanilla JavaScript.",
-      "paragraph2": "Adjust each parameter with real-time sliders and watch how it influences the final estimate. Features a procedural 3D Milky Way with 15K–50K stars, sensitivity analysis charts, live NASA exoplanet data, and shareable preset URLs.",
-      "link": "View Project"
+      "paragraph1": "An interactive 3D take on the Drake Equation, which estimates how many extraterrestrial civilizations might exist in the Milky Way. Drag the sliders and watch the estimate change in real time.",
+      "paragraph2": "The scene includes a procedural Milky Way, sensitivity charts and live NASA exoplanet data, and every configuration has a URL you can share.",
+      "link": "View project",
+      "context": "Drake Equation"
     },
     "socratika": {
       "title": "Socratika: Chat With History's Greatest Minds",
-      "paragraph1": "A full-stack digital Agora that brings history's greatest minds to life through AI conversation. Built with Next.js 15, TypeScript, and Google Genkit.",
-      "paragraph2": "Features multilingual support, user accounts, Stripe subscriptions, real-time streaming chat via Firebase, automated minipaper generation, and a comprehensive admin dashboard with usage analytics.",
-      "link": "View Project"
+      "paragraph1": "A full-stack digital Agora where you can talk with some of history's greatest minds through AI conversation.",
+      "paragraph2": "It has user accounts, streaming chat, Stripe subscriptions, automated mini-papers and an admin dashboard with usage analytics, all in multiple languages.",
+      "link": "View project",
+      "context": "Socratika"
     },
     "bitcoin": {
       "title": "Bitcoin History",
-      "paragraph1": "An interactive D3.js visualization chronicling Bitcoin's price history with key events. Features logarithmic/linear scaling, zoom, event markers, and light/dark themes.",
-      "paragraph2": "Built with Vite and D3.js v7. Features a narrative-driven timeline with 30+ curated events, a linked context brush for zooming, an educational halving explainer, and full bilingual EN/ES support.",
-      "link": "View Project"
+      "paragraph1": "A visual history of Bitcoin's price, told through 30+ key events on an interactive timeline.",
+      "paragraph2": "Zoom in with the brush, switch between logarithmic and linear scales, and read up on the halving and what it does to supply. Light and dark themes included.",
+      "link": "View project",
+      "context": "Bitcoin History"
     },
     "new_contemporary_photography": {
       "title": "New Contemporary Photography",
-      "paragraph1": "A single-page application that fetches random photographs from a Flickr photography group via a two-step API pipeline with intelligent image prefetching.",
-      "paragraph2": "Features progressive image preloading, auto-play slideshow mode, photo download and clipboard sharing, and a high-contrast brutalist aesthetic.",
-      "link": "View Project"
+      "paragraph1": "A single-page app that pulls random photographs from a Flickr photography group, one after another.",
+      "paragraph2": "Images preload as you go, an auto-play mode turns it into a slideshow, and you can download or share any photo you like.",
+      "link": "View project",
+      "context": "New Contemporary Photography"
     },
     "plaintext": {
       "title": "Plaintext: Typography-Driven Wallpaper Generator",
-      "paragraph1": "A vanilla JavaScript and HTML5 Canvas wallpaper generator that transforms curated quotes into high-resolution typographic posters with Swiss design-inspired layouts.",
-      "paragraph2": "Features three Swiss-inspired layout algorithms (Editorial, Ruled, Offset), a vibe-based color system, custom typeface selection, multi-resolution export up to 4K, and a bilingual EN/ES interface.",
-      "link": "View Project"
+      "paragraph1": "A wallpaper generator that turns curated quotes into high-resolution typographic posters, laid out with Swiss design principles.",
+      "paragraph2": "Pick a mood for the colours, choose a typeface and one of three layout algorithms (Editorial, Ruled, Offset), and export up to 4K.",
+      "link": "View project",
+      "context": "Plaintext"
     },
     "only3left": {
       "title": "Only 3 Left: Deceptive UX Patterns",
-      "paragraph1": "An interactive catalogue of deceptive UX patterns: dark patterns, manipulative interfaces, and persuasive mechanisms used to influence decisions online. Built with Next.js 16, TypeScript, and Tailwind CSS.",
-      "paragraph2": "Features 42 documented patterns across 10 categories with interactive live specimens and a TrapRevealer overlay, toxicity ratings, psychological breakdowns, ethical alternatives per pattern, search and category filtering, and a MetaToast educational overlay. Fully bilingual (EN/ES).",
-      "link": "View Project"
+      "paragraph1": "A catalogue of 42 deceptive UX patterns across 10 categories: fake countdowns, manipulative pricing, dark-pattern checkouts and more. Each one comes with a live specimen you can play with.",
+      "paragraph2": "Every pattern explains how it steers you, rates how toxic it is and suggests an ethical alternative. Fully bilingual EN/ES.",
+      "link": "View project",
+      "context": "Only 3 Left"
     },
     "espacio_oteiza": {
       "title": "Espacio Oteiza: Interactive Map of Jorge Oteiza's Work",
-      "paragraph1": "An interactive spatial archive exploring the public works, interventions and unrealized projects of Basque sculptor Jorge Oteiza. Built with Next.js, TypeScript and MapLibre GL.",
-      "paragraph2": "Features a 3D interactive map, filters by territory, spatiality and material (steel, iron, stone, bronze), detailed artwork panels with historical context, and a trilingual interface (ES/EN/EU).",
-      "link": "View Project"
+      "paragraph1": "An interactive 3D map of the public work of Basque sculptor Jorge Oteiza: what was built, where it stands, and what stayed on paper.",
+      "paragraph2": "Filter by territory, spatiality or material — steel, iron, stone, bronze — and open each piece for its story and historical context. In Spanish, English and Basque.",
+      "link": "View project",
+      "context": "Espacio Oteiza"
     }
   },
   "the_lab": {
     "title": "The Lab",
     "less_is_more": {
       "title": "Less Is More UI (AI Agent Skill)",
-      "description": "An extensible CSS design system and AI agent skill that enforces modernist design constraints during frontend generation. Integrates a semantic CSS token system, architectural principles, and minimalist anti-patterns to ensure AI-generated interfaces remain timeless and human-centered.",
+      "description": "A CSS design system and a skill for AI agents that applies modernist design rules when they generate interfaces, so they don't default to generic ones. Includes semantic design tokens, architectural principles and a list of minimalist anti-patterns to avoid.",
       "live_example": "Museum of the Essential",
-      "skills_sh": "Install Skill"
+      "skills_sh": "Install skill",
+      "context": "Less Is More UI"
     }
   },
   "ux_studies": {
     "title": "UX Case Studies",
     "marsconnect": {
       "title": "UX Case Study: MarsConnect",
-      "description": "This project focuses on designing an onboarding app for future Mars colonists, aiming to guide users through essential procedures to adapt to their new life on the planet. The app also offers personalized recommendations and events to foster integration into the first Martian colony.",
-      "link": "View More"
+      "description": "A UX case study on designing an onboarding app for future Mars colonists: guiding people through the essential procedures for adapting to life on a new planet, with personalised recommendations and events to help them settle into the first colony.",
+      "link": "View case study",
+      "context": "MarsConnect"
     },
     "design_forward_summit": {
       "title": "UX Case Study: Design Forward Summit",
-      "description": "This project involves designing a web platform to facilitate the nomination process for a design conference, making it more intuitive and accessible. The goal was to simplify navigation, improve submission confirmations, and ensure a smooth user experience.",
-      "link": "View More"
+      "description": "A UX case study on designing a web platform for a design conference's nomination process, making it more intuitive and accessible. The goal was to simplify navigation, improve submission confirmations and smooth out the whole experience.",
+      "link": "View case study",
+      "context": "Design Forward Summit"
     },
     "guardians_polecat": {
       "title": "UX Case Study: Guardians of the Polecat",
-      "description": "The 'Guardians of the Polecat' project is an interactive platform designed to raise awareness about the conservation of the European polecat. Through a mobile app and a responsive website, it allows users to report sightings, participate in volunteer events, and symbolically adopt this endangered species.",
-      "link": "View More"
+      "description": "A UX case study for an interactive platform that raises awareness about the conservation of the European polecat. Through a mobile app and a responsive website, people can report sightings, join volunteer events and symbolically adopt the endangered species.",
+      "link": "View case study",
+      "context": "Guardians of the Polecat"
     }
   },
   "contact": {
     "title": "Contact",
-    "intro": "Like what you see? Drop me a line. Tell me about your project or just say hello.",
+    "intro": "If something here caught your eye, or you just want to talk about a project, write to me.",
     "name_label": "Name",
     "name_placeholder": "Your name",
     "email_label": "Email",
     "email_placeholder": "Your email",
     "message_label": "Message",
     "message_placeholder": "Your message",
-    "submit_button": "Send Message",
+    "submit_button": "Send message",
     "sending": "Sending...",
     "success_title": "Message sent!",
     "success_body": "Mikel will get back to you soon.",
-    "error": "The message could not be sent. Please try again."
+    "error": "The message could not be sent. Please try again.",
+    "timeout": "The request timed out. Please check your connection and try again."
   },
   "footer": {
     "view_source": "View source on GitHub",
@@ -136,7 +149,7 @@
     "close_menu": "Close menu",
     "intro": "Introduction",
     "linkedin": "LinkedIn",
-    "github": "Github"
+    "github": "GitHub"
   },
   "lang_switcher": {
     "label": "Switch to Spanish",

@@ -286,10 +286,6 @@ img {
     flex: none;
 }
 
-body.menu-open {
-    overflow: hidden;
-}
-
 button, input, textarea { 
     font: inherit; 
 }
@@ -450,32 +446,64 @@ nav .nav-list li a:visited {
    ======================================== */
 .mobile-menu {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
-    height: 100%;
-    background: var(--color-bg-surface);
-    z-index: var(--z-overlay);
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(1.05);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start; /* Swiss Style: flush-left */
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background-color: var(--color-bg-surface);
     background-image:
         linear-gradient(to bottom left, rgba(0, 0, 0, 0.2) 0%, transparent 70%),
         linear-gradient(to right, var(--color-grid-overlay) 1px, transparent 1px),
         linear-gradient(to bottom, var(--color-grid-overlay) 1px, transparent 1px);
     background-size: auto, 20px 20px, 20px 20px;
     background-position: 0 0, 0 0, 0 0;
-    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
-.mobile-menu.active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: scale(1);
+.mobile-menu[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* Swiss Style: flush-left */
+}
+
+/* Keep scroll gestures inside the modal from chaining to the page behind it. */
+.mobile-menu:modal {
+    overscroll-behavior: contain;
+}
+
+.mobile-menu::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: transparent;
+}
+
+.mobile-menu-close {
+    position: absolute;
+    top: 0;
+    right: var(--space-xs);
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.mobile-menu-close .hamburger-bar:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mobile-menu-close .hamburger-bar:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .mobile-menu-content {
@@ -501,19 +529,19 @@ nav .nav-list li a:visited {
     transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.mobile-menu.active .mobile-nav-links li:nth-child(1) {
+.mobile-menu[open] .mobile-nav-links li:nth-child(1) {
     opacity: 1;
     transform: translateY(0);
     transition-delay: 0.05s;
 }
 
-.mobile-menu.active .mobile-nav-links li:nth-child(2) {
+.mobile-menu[open] .mobile-nav-links li:nth-child(2) {
     opacity: 1;
     transform: translateY(0);
     transition-delay: 0.1s;
 }
 
-.mobile-menu.active .mobile-nav-links li:nth-child(3) {
+.mobile-menu[open] .mobile-nav-links li:nth-child(3) {
     opacity: 1;
     transform: translateY(0);
     transition-delay: 0.15s;
@@ -1472,6 +1500,10 @@ footer .github-link:hover {
     animation: fadeIn 0.5s ease forwards;
 }
 
+.form-success-message.is-visible {
+    display: block;
+}
+
 .form-success-message .icon {
     font-size: var(--font-size-xxxl);
     color: var(--text-accent);
@@ -1549,5 +1581,20 @@ footer .github-link:hover {
     .scroll-indicator {
         animation: none;
     }
+}
+
+/* ========================================
+   ACCESSIBILITY UTILITIES
+   ======================================== */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 

@@ -196,7 +196,11 @@
             <span class="hamburger-bar"></span>
             <span class="hamburger-bar"></span>
         </button>
-        <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+        <dialog class="mobile-menu" id="mobile-menu" closedby="any" aria-label="Main navigation" data-i18n-attr-aria="aria-label|aria.main_nav">
+            <button type="button" id="mobile-menu-close" class="mobile-menu-close" aria-label="Close menu" data-i18n-attr="aria-label|aria.close_menu" autofocus>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
             <div class="mobile-menu-content">
                 <ul class="mobile-nav-links">
                     <li><a href="#about" data-index="01" data-i18n="nav.about">ABOUT ME</a></li>
@@ -212,15 +216,15 @@
                     </button>
                 </div>
             </div>
-        </div>  
+        </dialog>
     </header>
 
 <main>
             <div class="hero">
                         <section class="hero-text" aria-label="Introduction" data-i18n-attr-aria="aria-label|aria.intro">
-                                <h1 class="hero-name" data-i18n="hero.text">I design and develop for the web</h1>
+                                <h1 class="hero-name" data-i18n="hero.text">I'm Mikel. I design and build for the web</h1>
                         </section>
-                        <p class="hero-tagline"><span data-i18n="hero.tagline">Personal projects, built with care</span></p>
+                        <p class="hero-tagline"><span data-i18n="hero.tagline">Frontend developer &amp; UX designer in Barcelona. Personal projects, built with care.</span></p>
                         <div class="scroll-indicator" aria-hidden="true">
                             <span></span>
                             <span></span>
@@ -240,9 +244,9 @@
                 </div>
             </div>
             <div class="about-content">
-                <p data-i18n="about.paragraph1">Hi, I'm Mikel. My path to the web wasn't a straight line: I came from business studies, and before code there was graffiti, skateboarding, photography, electronic music, and watercolor.</p>
-                <p data-i18n="about.paragraph2">Today I design and develop web projects focused on simplicity, usability, and a clear experience.</p>
-                <p data-i18n="about.paragraph3">I also hold the Google UX Design Certificate, which reinforced my human-centered approach. This portfolio brings together personal projects, experiments, and continuous learning.</p>
+                <p data-i18n="about.paragraph1">Hi, I'm Mikel. My path to the web wasn't a straight line: I came from business studies, and before code there was graffiti, skateboarding, photography, electronic music, and watercolor. Each one taught me something about composition and the craft of making things.</p>
+                <p data-i18n="about.paragraph2">Today I design and build web projects where simplicity comes first and things work the way people expect. I care about how interaction, typography and small details shape the way a product feels.</p>
+                <p data-i18n="about.paragraph3">I also hold the Google UX Design Certificate, which gave me a method to go with what I'd learned by making things. This portfolio is where I collect what I've built and what I'm still figuring out.</p>
                 <div class="about-links">
                     <a href="https://www.linkedin.com/in/mikel-aramendia-lacalle/" target="_blank" rel="noopener noreferrer"><span data-i18n="about.linkedin">LinkedIn</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
                     <a href="https://github.com/Mendiak" target="_blank" rel="noopener noreferrer"><span data-i18n="about.github">GitHub</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg></a>
@@ -256,7 +260,7 @@
 
     <section id="projects" data-section="02" tabindex="-1">
         <h2 data-i18n="projects.title">Projects</h2>
-            <p data-i18n="projects.intro">These are some of the web projects I've built for fun, learning, or just to see if I could.</p>        <div class="card-container">
+            <p data-i18n="projects.intro">These are some of the web projects I've built for fun, to learn, or just to see if I could. Each one taught me something and gave me room to experiment.</p>        <div class="card-container">
             
             <div class="card">
                 <div class="card-hero">
@@ -266,13 +270,13 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.pulse_roots.title">PulseRoots: Interactive Electronic Music Genre Explorer</h3>
-                    <p data-i18n="projects.pulse_roots.paragraph1">An interactive visualization of electronic music's evolution. Built with Astro and D3.js v6, it maps the complex web of genres and subgenres into an explorable hierarchical tree.</p>
-                    <p data-i18n="projects.pulse_roots.paragraph2">Features detailed genre info panels, embedded Spotify previews, and responsive design. Explore major families like Ambient, Techno, and House and their subgenres.</p>
+                    <p data-i18n="projects.pulse_roots.paragraph1">An interactive map of how electronic music evolved, from Ambient and Techno to House. Pick a genre family and follow its branches down the tree.</p>
+                    <p data-i18n="projects.pulse_roots.paragraph2">Switch between three views — tree, radial and a timeline of 107 milestones from 1897 to 2024 — and preview tracks from Spotify as you go.</p>
                     <div class="card-links">
-                        <a href="https://mendiak.github.io/pulse.roots/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.pulse_roots.link">View Project</a>
+                        <a href="https://mendiak.github.io/pulse.roots/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.pulse_roots.link">View project<span class="visually-hidden" data-i18n="projects.pulse_roots.context"> — PulseRoots</span></a>
                         <a href="https://github.com/Mendiak/pulse.roots" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="projects.pulse_roots.context"> — PulseRoots</span></a>
                     </div>
                 </div>
             </div>
@@ -285,13 +289,13 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.drake.title">Drake Equation Visualizer</h3>
-                    <p data-i18n="projects.drake.paragraph1">An interactive 3D visualization of the Drake Equation that estimates the number of extraterrestrial civilizations in the Milky Way. Built with Three.js, Chart.js, and vanilla JavaScript.</p>
-                    <p data-i18n="projects.drake.paragraph2">Adjust each parameter with real-time sliders and watch how it influences the final estimate. Features a 3D starfield, interactive charts, and a clean responsive layout.</p>
+                    <p data-i18n="projects.drake.paragraph1">An interactive 3D take on the Drake Equation, which estimates how many extraterrestrial civilizations might exist in the Milky Way. Drag the sliders and watch the estimate change in real time.</p>
+                    <p data-i18n="projects.drake.paragraph2">The scene includes a procedural Milky Way, sensitivity charts and live NASA exoplanet data, and every configuration has a URL you can share.</p>
                     <div class="card-links">
-                        <a href="https://mendiak.github.io/drake.equation/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.drake.link">View Project</a>
+                        <a href="https://mendiak.github.io/drake.equation/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.drake.link">View project<span class="visually-hidden" data-i18n="projects.drake.context"> — Drake Equation</span></a>
                         <a href="https://github.com/Mendiak/drake.equation" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="projects.drake.context"> — Drake Equation</span></a>
                     </div>
                 </div>
             </div>
@@ -304,9 +308,9 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.socratika.title">Socratika: Chat With History's Greatest Minds</h3>
-                    <p data-i18n="projects.socratika.paragraph1">A full-stack digital Agora that brings history's greatest minds to life through AI conversation. Built with Next.js 15, TypeScript, and Google Genkit.</p>
-                    <p data-i18n="projects.socratika.paragraph2">Features multilingual support, user accounts, Stripe subscriptions, real-time chat via Firebase, and a comprehensive admin interface. Styled with Tailwind CSS and shadcn/ui.</p>
-                    <a href="https://www.socratika.org" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.socratika.link">View Project</a>
+                    <p data-i18n="projects.socratika.paragraph1">A full-stack digital Agora where you can talk with some of history's greatest minds through AI conversation.</p>
+                    <p data-i18n="projects.socratika.paragraph2">It has user accounts, streaming chat, Stripe subscriptions, automated mini-papers and an admin dashboard with usage analytics, all in multiple languages.</p>
+                    <a href="https://www.socratika.org" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.socratika.link">View project<span class="visually-hidden" data-i18n="projects.socratika.context"> — Socratika</span></a>
                 </div>
             </div>
 
@@ -318,13 +322,13 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.bitcoin.title">Bitcoin History</h3>
-                    <p data-i18n="projects.bitcoin.paragraph1">An interactive D3.js visualization chronicling Bitcoin's price history with key events. Features logarithmic/linear scaling, zoom, event markers, and light/dark themes.</p>
-                    <p data-i18n="projects.bitcoin.paragraph2">Built with Vite, D3.js v7, Bootstrap 5.3, and Tailwind CSS. Supports multiple languages and responsive layouts for exploring Bitcoin's financial journey.</p>
+                    <p data-i18n="projects.bitcoin.paragraph1">A visual history of Bitcoin's price, told through 30+ key events on an interactive timeline.</p>
+                    <p data-i18n="projects.bitcoin.paragraph2">Zoom in with the brush, switch between logarithmic and linear scales, and read up on the halving and what it does to supply. Light and dark themes included.</p>
                     <div class="card-links">
-                        <a href="https://bitcoin-history.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.bitcoin.link">View Project</a>
+                        <a href="https://bitcoin-history.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.bitcoin.link">View project<span class="visually-hidden" data-i18n="projects.bitcoin.context"> — Bitcoin History</span></a>
                         <a href="https://github.com/Mendiak/bitcoin.history" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="projects.bitcoin.context"> — Bitcoin History</span></a>
                     </div>
                 </div>
             </div>
@@ -337,13 +341,13 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.new_contemporary_photography.title">New Contemporary Photography</h3>
-                    <p data-i18n="projects.new_contemporary_photography.paragraph1">A single-page application that connects to the Flickr API to display random photos from a photography group.</p>
-                    <p data-i18n="projects.new_contemporary_photography.paragraph2">Built with vanilla JavaScript, it features a fully responsive layout, smooth CSS animations, and a dark mode toggle.</p>
+                    <p data-i18n="projects.new_contemporary_photography.paragraph1">A single-page app that pulls random photographs from a Flickr photography group, one after another.</p>
+                    <p data-i18n="projects.new_contemporary_photography.paragraph2">Images preload as you go, an auto-play mode turns it into a slideshow, and you can download or share any photo you like.</p>
                     <div class="card-links">
-                        <a href="https://new-contemporary-photography.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.new_contemporary_photography.link">View Project</a>
+                        <a href="https://new-contemporary-photography.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.new_contemporary_photography.link">View project<span class="visually-hidden" data-i18n="projects.new_contemporary_photography.context"> — New Contemporary Photography</span></a>
                         <a href="https://github.com/Mendiak/new-contemporary-photography" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="projects.new_contemporary_photography.context"> — New Contemporary Photography</span></a>
                     </div>
                 </div>
             </div>
@@ -356,13 +360,13 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.plaintext.title">Plaintext: Typography-Driven Wallpaper Generator</h3>
-                    <p data-i18n="projects.plaintext.paragraph1">A vanilla JavaScript and HTML5 Canvas wallpaper generator that transforms curated quotes into high-resolution typographic posters with Swiss design-inspired layouts.</p>
-                    <p data-i18n="projects.plaintext.paragraph2">Features a bilingual interface (English/Spanish), dark mode, Zen mode, Google Fonts integration, custom color controls, and export options.</p>
+                    <p data-i18n="projects.plaintext.paragraph1">A wallpaper generator that turns curated quotes into high-resolution typographic posters, laid out with Swiss design principles.</p>
+                    <p data-i18n="projects.plaintext.paragraph2">Pick a mood for the colours, choose a typeface and one of three layout algorithms (Editorial, Ruled, Offset), and export up to 4K.</p>
                     <div class="card-links">
-                        <a href="https://mendiak.github.io/plaintext/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.plaintext.link">View Project</a>
+                        <a href="https://mendiak.github.io/plaintext/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.plaintext.link">View project<span class="visually-hidden" data-i18n="projects.plaintext.context"> — Plaintext</span></a>
                         <a href="https://github.com/Mendiak/plaintext" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="projects.plaintext.context"> — Plaintext</span></a>
                     </div>
                 </div>
             </div>
@@ -375,13 +379,13 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.only3left.title">Only 3 Left: Deceptive UX Patterns</h3>
-                    <p data-i18n="projects.only3left.paragraph1">An interactive catalogue of deceptive UX patterns: dark patterns, manipulative interfaces, and persuasive mechanisms used to influence decisions online. Built with Next.js 16, TypeScript, and Tailwind CSS.</p>
-                    <p data-i18n="projects.only3left.paragraph2">Features 40 documented patterns across 10 categories, interactive live specimens (fake countdowns, cookie simulators, pricing traps), severity ratings, psychological breakdowns, and ethical alternatives. Fully bilingual (EN/ES).</p>
+                    <p data-i18n="projects.only3left.paragraph1">A catalogue of 42 deceptive UX patterns across 10 categories: fake countdowns, manipulative pricing, dark-pattern checkouts and more. Each one comes with a live specimen you can play with.</p>
+                    <p data-i18n="projects.only3left.paragraph2">Every pattern explains how it steers you, rates how toxic it is and suggests an ethical alternative. Fully bilingual EN/ES.</p>
                     <div class="card-links">
-                        <a href="https://only3left.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.only3left.link">View Project</a>
+                        <a href="https://only3left.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.only3left.link">View project<span class="visually-hidden" data-i18n="projects.only3left.context"> — Only 3 Left</span></a>
                         <a href="https://github.com/Mendiak/only3left" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="projects.only3left.context"> — Only 3 Left</span></a>
                     </div>
                 </div>
             </div>
@@ -394,13 +398,13 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="projects.espacio_oteiza.title">Espacio Oteiza: Interactive Map of Jorge Oteiza's Work</h3>
-                    <p data-i18n="projects.espacio_oteiza.paragraph1">An interactive spatial archive exploring the public works, interventions and unrealized projects of Basque sculptor Jorge Oteiza. Built with Next.js, TypeScript and MapLibre GL.</p>
-                    <p data-i18n="projects.espacio_oteiza.paragraph2">Features a 3D interactive map, filters by territory, spatiality and material (steel, iron, stone, bronze), detailed artwork panels with historical context, and a trilingual interface (ES/EN/EU).</p>
+                    <p data-i18n="projects.espacio_oteiza.paragraph1">An interactive 3D map of the public work of Basque sculptor Jorge Oteiza: what was built, where it stands, and what stayed on paper.</p>
+                    <p data-i18n="projects.espacio_oteiza.paragraph2">Filter by territory, spatiality or material — steel, iron, stone, bronze — and open each piece for its story and historical context. In Spanish, English and Basque.</p>
                     <div class="card-links">
-                        <a href="https://espacio-oteiza.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.espacio_oteiza.link">View Project</a>
+                        <a href="https://espacio-oteiza.vercel.app/" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="projects.espacio_oteiza.link">View project<span class="visually-hidden" data-i18n="projects.espacio_oteiza.context"> — Espacio Oteiza</span></a>
                         <a href="https://github.com/Mendiak/espacio-oteiza" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="projects.espacio_oteiza.context"> — Espacio Oteiza</span></a>
                     </div>
                 </div>
             </div>
@@ -416,17 +420,17 @@
             <div class="card">
                 <div class="card-body">
                     <h3 data-i18n="the_lab.less_is_more.title">Less Is More UI (AI Agent Skill)</h3>
-                    <p data-i18n="the_lab.less_is_more.description">An extensible skill for AI agents that enforces modernist design constraints during frontend generation. By integrating architectural principles and minimalist anti-patterns, it ensures that AI-generated interfaces remain timeless, structured, and user-centric.</p>
+                    <p data-i18n="the_lab.less_is_more.description">A CSS design system and a skill for AI agents that applies modernist design rules when they generate interfaces, so they don't default to generic ones. Includes semantic design tokens, architectural principles and a list of minimalist anti-patterns to avoid.</p>
                     <div class="card-links">
                         <a href="https://github.com/Mendiak/less-is-more-ui" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">Open Source</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg> <span data-i18n="projects.open_source">View code</span>
+                        <span class="visually-hidden" data-i18n="the_lab.less_is_more.context"> — Less Is More UI</span></a>
                         <a href="https://mendiak.github.io/less-is-more-ui/" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg> <span data-i18n="the_lab.less_is_more.live_example">Live Example</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg> <span data-i18n="the_lab.less_is_more.live_example">Museum of the Essential</span>
+                        <span class="visually-hidden" data-i18n="the_lab.less_is_more.context"> — Less Is More UI</span></a>
                         <a href="https://www.skills.sh/mendiak/less-is-more-ui/less-is-more-ui" class="github-link" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg> <span data-i18n="the_lab.less_is_more.skills_sh">Install Skill</span>
-                        </a>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-external"></use></svg> <span data-i18n="the_lab.less_is_more.skills_sh">Install skill</span>
+                        <span class="visually-hidden" data-i18n="the_lab.less_is_more.context"> — Less Is More UI</span></a>
                     </div>
                 </div>
             </div>
@@ -446,8 +450,8 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="ux_studies.marsconnect.title">UX Case Study: MarsConnect</h3>
-                    <p data-i18n="ux_studies.marsconnect.description">This project focuses on designing an onboarding app for future Mars colonists.</p>
-                    <a href="https://docs.google.com/presentation/d/12UOfbEr6N2_4kM4snO4fYbaOnsqSgTK3/edit?usp=sharing&ouid=113552910971866545750&rtpof=true&sd=true" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="ux_studies.marsconnect.link">View More</a>
+                    <p data-i18n="ux_studies.marsconnect.description">A UX case study on designing an onboarding app for future Mars colonists: guiding people through the essential procedures for adapting to life on a new planet, with personalised recommendations and events to help them settle into the first colony.</p>
+                    <a href="https://docs.google.com/presentation/d/12UOfbEr6N2_4kM4snO4fYbaOnsqSgTK3/edit?usp=sharing&ouid=113552910971866545750&rtpof=true&sd=true" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="ux_studies.marsconnect.link">View case study<span class="visually-hidden" data-i18n="ux_studies.marsconnect.context"> — MarsConnect</span></a>
                 </div>
             </div>
 
@@ -459,8 +463,8 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="ux_studies.design_forward_summit.title">UX Case Study: Design Forward Summit</h3>
-                    <p data-i18n="ux_studies.design_forward_summit.description">This project involves designing a web platform to facilitate the nomination process for a design conference.</p>
-                    <a href="https://docs.google.com/presentation/d/1gFegfqNyxWkfqWVlagLPFGDMsQjepAyLkdd2viOiLVc/edit?usp=sharing" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="ux_studies.design_forward_summit.link">View More</a>
+                    <p data-i18n="ux_studies.design_forward_summit.description">A UX case study on designing a web platform for a design conference's nomination process, making it more intuitive and accessible. The goal was to simplify navigation, improve submission confirmations and smooth out the whole experience.</p>
+                    <a href="https://docs.google.com/presentation/d/1gFegfqNyxWkfqWVlagLPFGDMsQjepAyLkdd2viOiLVc/edit?usp=sharing" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="ux_studies.design_forward_summit.link">View case study<span class="visually-hidden" data-i18n="ux_studies.design_forward_summit.context"> — Design Forward Summit</span></a>
                 </div>
             </div>
 
@@ -472,8 +476,8 @@
                 </div>
                 <div class="card-body">
                     <h3 data-i18n="ux_studies.guardians_polecat.title">UX Case Study: Guardians of the Polecat</h3>
-                    <p data-i18n="ux_studies.guardians_polecat.description">The 'Guardians of the Polecat' project is an interactive platform designed to raise awareness about the conservation of the European polecat.</p>
-                    <a href="https://docs.google.com/presentation/d/1NguajI3vGbqC4zX9fLyJg7aCDmrQUzg0LKqSPVjJUo4/edit?usp=sharing" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="ux_studies.guardians_polecat.link">View More</a>
+                    <p data-i18n="ux_studies.guardians_polecat.description">A UX case study for an interactive platform that raises awareness about the conservation of the European polecat. Through a mobile app and a responsive website, people can report sightings, join volunteer events and symbolically adopt the endangered species.</p>
+                    <a href="https://docs.google.com/presentation/d/1NguajI3vGbqC4zX9fLyJg7aCDmrQUzg0LKqSPVjJUo4/edit?usp=sharing" class="card-link" target="_blank" rel="noopener noreferrer" data-i18n="ux_studies.guardians_polecat.link">View case study<span class="visually-hidden" data-i18n="ux_studies.guardians_polecat.context"> — Guardians of the Polecat</span></a>
                 </div>
             </div>
         </div>
@@ -484,7 +488,7 @@
         <div class="contact-wrapper">
             <div class="contact-text">
                 <h2 data-i18n="contact.title">Contact</h2>
-                <p data-i18n="contact.intro">Like what you see? Drop me a line. Tell me about your project or just say hello.</p>
+                <p data-i18n="contact.intro">If something here caught your eye, or you just want to talk about a project, write to me.</p>
             </div>
             <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="41398cfd-0efd-45fa-859e-50b9e66d6f31">
@@ -495,7 +499,7 @@
                 <label for="message" data-i18n="contact.message_label">Message</label>
                 <textarea id="message" name="message" rows="6" cols="50" placeholder="Your message" data-i18n-attr="placeholder|contact.message_placeholder" autocomplete="off" required></textarea>
                 <input type="hidden" name="redirect" value="https://web3forms.com/success">
-                <button type="submit" class="btn" id="submit-button" data-i18n="contact.submit_button">Send Message</button>
+                <button type="submit" class="btn" id="submit-button" data-i18n="contact.submit_button">Send message</button>
                 <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </form>
         </div>

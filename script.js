@@ -206,79 +206,63 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // --- Menu Handling ---
-    function setMenuLabel(isOpen) {
-        if (!hamburgerBtn) return;
-        hamburgerBtn.setAttribute(
-            'aria-label',
-            isOpen ? t('aria.close_menu', 'Close menu') : t('aria.open_menu', 'Open menu')
-        );
-    }
+    // --- Menu Handling (native modal <dialog>) ---
+    if (hamburgerBtn && mobileMenu) {
+        const menuCloseBtn = document.getElementById('mobile-menu-close');
 
-    const toggleMenu = (forceClose = false) => {
-        if (!mobileMenu || !hamburgerBtn) return;
-        const isActive = mobileMenu.classList.contains('active');
-        const shouldBeActive = forceClose ? false : !isActive;
+        const openMenu = () => {
+            if (mobileMenu.open) return;
+            mobileMenu.showModal();
+            hamburgerBtn.setAttribute('aria-expanded', 'true');
+        };
 
-        mobileMenu.classList.toggle('active', shouldBeActive);
-        hamburgerBtn.classList.toggle('active', shouldBeActive);
-        hamburgerBtn.setAttribute('aria-expanded', String(shouldBeActive));
-        mobileMenu.setAttribute('aria-hidden', String(!shouldBeActive));
-        // `inert` keeps the off-canvas links out of the tab order.
-        mobileMenu.inert = !shouldBeActive;
-        document.body.classList.toggle('menu-open', shouldBeActive);
-        setMenuLabel(shouldBeActive);
+        const closeMenu = () => {
+            if (mobileMenu.open) mobileMenu.close();
+        };
 
-        if (shouldBeActive) {
-            hamburgerBtn.classList.add('spinning');
-            setTimeout(() => hamburgerBtn.classList.remove('spinning'), 1000);
-            const firstLink = mobileMenu.querySelector('a');
-            if (firstLink) firstLink.focus();
-        } else if (mobileMenu.contains(document.activeElement)) {
-            hamburgerBtn.focus();
-        }
-    };
+        hamburgerBtn.addEventListener('click', openMenu);
 
-    if (hamburgerBtn) hamburgerBtn.addEventListener('click', () => toggleMenu());
+        if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMenu);
 
-    // Close menu when clicking on links
-    document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(link => {
-        link.addEventListener('click', () => {
-            toggleMenu(true);
-        });
-    });
-
-    // Close menu when clicking outside (on the menu background)
-    if (mobileMenu) {
+        // Clicking the full-screen dialog background (outside its content) dismisses it.
         mobileMenu.addEventListener('click', (e) => {
-            if (e.target === mobileMenu) {
-                toggleMenu(true);
-            }
+            if (e.target === mobileMenu) closeMenu();
+        });
+
+        // Close the menu after choosing a section link.
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Covers Esc, light dismiss, and browser close requests in one place.
+        mobileMenu.addEventListener('close', () => {
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Close the mobile menu if the viewport grows past the breakpoint.
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && mobileMenu.open) closeMenu();
         });
     }
-
-    // Close with Escape and restore focus to the toggle button
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
-            toggleMenu(true);
-        }
-    });
-
-    // Close the mobile menu if the viewport grows past the breakpoint
-    window.addEventListener('resize', () => {
-        if (window.innerWidth > 768 && mobileMenu && mobileMenu.classList.contains('active')) {
-            toggleMenu(true);
-        }
-    });
-
-    // Keep the toggle label in sync when the language changes
-    window.addEventListener('languageChanged', () => {
-        if (mobileMenu) setMenuLabel(mobileMenu.classList.contains('active'));
-    });
 
     // --- AJAX Form ---
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
+        // Keep aria-invalid in sync with the visual :user-invalid state.
+        const syncFieldValidity = (field) => {
+            if (!field.matches?.('input, select, textarea')) return;
+            field.setAttribute('aria-invalid', field.matches(':user-invalid') ? 'true' : 'false');
+        };
+
+        const formFields = contactForm.querySelectorAll('input:not([type="hidden"]), select, textarea');
+        formFields.forEach(syncFieldValidity);
+        contactForm.addEventListener('blur', (e) => syncFieldValidity(e.target), true);
+        contactForm.addEventListener('input', (e) => syncFieldValidity(e.target));
+        contactForm.addEventListener('change', (e) => syncFieldValidity(e.target));
+        contactForm.addEventListener('invalid', (e) => {
+            e.target.setAttribute('aria-invalid', 'true');
+        }, true);
+
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = contactForm.querySelector('button[type="submit"]');
@@ -290,30 +274,50 @@ document.addEventListener('DOMContentLoaded', function () {
             submitBtn.setAttribute('aria-busy', 'true');
             if (status) status.textContent = '';
 
+            const timeoutSignal = typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal
+                ? AbortSignal.timeout(15000)
+                : undefined;
+
             try {
                 const response = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
-                    body: new FormData(contactForm)
+                    body: new FormData(contactForm),
+                    signal: timeoutSignal
                 });
 
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
                 const success = document.createElement('div');
-                success.className = 'form-success-message';
+                success.className = 'form-success-message is-visible';
                 success.setAttribute('role', 'status');
                 success.setAttribute('tabindex', '-1');
-                success.innerHTML =
-                    '<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg>' +
-                    `<h3>${t('contact.success_title', 'Message sent!')}</h3>` +
-                    `<p>${t('contact.success_body', 'Mikel will get back to you soon.')}</p>`;
-                success.style.display = 'block';
+
+                const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                icon.setAttribute('class', 'icon');
+                icon.setAttribute('aria-hidden', 'true');
+                icon.setAttribute('focusable', 'false');
+                const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                use.setAttribute('href', '#icon-check');
+                icon.append(use);
+
+                const title = document.createElement('h3');
+                title.textContent = t('contact.success_title', 'Message sent!');
+                const body = document.createElement('p');
+                body.textContent = t('contact.success_body', 'Mikel will get back to you soon.');
+
+                success.append(icon, title, body);
                 contactForm.replaceChildren(success);
                 success.focus();
             } catch (error) {
                 submitBtn.textContent = idleLabel;
                 submitBtn.disabled = false;
                 submitBtn.removeAttribute('aria-busy');
-                if (status) status.textContent = t('contact.error', 'The message could not be sent. Please try again.');
+                const timedOut = error instanceof DOMException && error.name === 'TimeoutError';
+                if (status) {
+                    status.textContent = timedOut
+                        ? t('contact.timeout', 'The request timed out. Please check your connection and try again.')
+                        : t('contact.error', 'The message could not be sent. Please try again.');
+                }
             }
         });
     }
