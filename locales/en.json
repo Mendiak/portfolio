@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Mikel Aramendia · Frontend Developer & UX Designer in Barcelona",
-    "description": "Portfolio of Mikel Aramendia, frontend developer and UX designer in Barcelona. Projects, case studies and web experiments built with React, Next.js and TypeScript.",
-    "og_title": "Mikel Aramendia · Frontend Developer & UX Designer in Barcelona",
-    "og_description": "Portfolio of Mikel Aramendia, frontend developer and UX designer in Barcelona. Projects, case studies and web experiments built with React, Next.js and TypeScript.",
-    "twitter_title": "Mikel Aramendia · Frontend Developer & UX Designer in Barcelona",
-    "twitter_description": "Portfolio of Mikel Aramendia, frontend developer and UX designer in Barcelona. Projects, case studies and web experiments built with React, Next.js and TypeScript."
+    "title": "Mikel Aramendia · Frontend Developer & UX Designer",
+    "description": "Portfolio of Mikel Aramendia, frontend developer & UX designer in Barcelona. Projects, UX case studies and experiments with React, Next.js and TypeScript.",
+    "og_title": "Mikel Aramendia · Frontend Developer & UX Designer",
+    "og_description": "Portfolio of Mikel Aramendia, frontend developer & UX designer in Barcelona. Projects, UX case studies and experiments with React, Next.js and TypeScript.",
+    "twitter_title": "Mikel Aramendia · Frontend Developer & UX Designer",
+    "twitter_description": "Portfolio of Mikel Aramendia, frontend developer & UX designer in Barcelona. Projects, UX case studies and experiments with React, Next.js and TypeScript."
   },
   "nav": {
     "about": "ABOUT ME",
@@ -154,5 +154,12 @@
   "lang_switcher": {
     "label": "Switch to Spanish",
     "button": "ES"
+  },
+  "schema": {
+    "profile_name": "Mikel Aramendia · Portfolio",
+    "profile_description": "Portfolio of Mikel Aramendia, frontend developer and UX designer in Barcelona, with web projects and UX case studies.",
+    "job_title": "Frontend Developer & UX Designer",
+    "person_description": "Frontend developer and UX designer in Barcelona, building web projects with React, Next.js and TypeScript. Open to collaborations.",
+    "site_description": "Personal portfolio showcasing web projects and UX case studies by Mikel Aramendia."
   }
 }

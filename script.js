@@ -308,6 +308,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 success.append(icon, title, body);
                 contactForm.replaceChildren(success);
                 success.focus();
+
+                if (typeof gtag === 'function') {
+                    gtag('event', 'contact_submit', { form_id: 'contact-form' });
+                }
             } catch (error) {
                 submitBtn.textContent = idleLabel;
                 submitBtn.disabled = false;

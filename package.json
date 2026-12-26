@@ -1,0 +1,10 @@
+{
+  "name": "mikel-aramendia-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Mikel Aramendia — frontend developer & UX designer in Barcelona.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python -m http.server 8000"
+  }
+}

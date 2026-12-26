@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Mikel Aramendia · Desarrollador Frontend y UX en Barcelona",
-    "description": "Portfolio de Mikel Aramendia, desarrollador frontend y diseñador UX en Barcelona. Proyectos, casos de estudio y experimentos web con React, Next.js y TypeScript.",
+    "description": "Portfolio de Mikel Aramendia, desarrollador frontend y diseñador UX en Barcelona. Proyectos web, casos de estudio UX y experimentos con React y Next.js.",
     "og_title": "Mikel Aramendia · Desarrollador Frontend y UX en Barcelona",
-    "og_description": "Portfolio de Mikel Aramendia, desarrollador frontend y diseñador UX en Barcelona. Proyectos, casos de estudio y experimentos web con React, Next.js y TypeScript.",
+    "og_description": "Portfolio de Mikel Aramendia, desarrollador frontend y diseñador UX en Barcelona. Proyectos web, casos de estudio UX y experimentos con React y Next.js.",
     "twitter_title": "Mikel Aramendia · Desarrollador Frontend y UX en Barcelona",
-    "twitter_description": "Portfolio de Mikel Aramendia, desarrollador frontend y diseñador UX en Barcelona. Proyectos, casos de estudio y experimentos web con React, Next.js y TypeScript."
+    "twitter_description": "Portfolio de Mikel Aramendia, desarrollador frontend y diseñador UX en Barcelona. Proyectos web, casos de estudio UX y experimentos con React y Next.js."
   },
   "nav": {
     "about": "SOBRE MÍ",
@@ -154,5 +154,12 @@
   "lang_switcher": {
     "label": "Cambiar a inglés",
     "button": "EN"
+  },
+  "schema": {
+    "profile_name": "Mikel Aramendia · Portfolio",
+    "profile_description": "Portfolio de Mikel Aramendia, desarrollador frontend y diseñador UX en Barcelona, con proyectos web y casos de estudio UX.",
+    "job_title": "Desarrollador Frontend y Diseñador UX",
+    "person_description": "Desarrollador frontend y diseñador UX en Barcelona. Proyectos web con React, Next.js y TypeScript. Abierto a colaboraciones.",
+    "site_description": "Portfolio personal con proyectos web y casos de estudio UX de Mikel Aramendia."
   }
 }

@@ -14,39 +14,61 @@ This project is an exploration of the **International Typographic Style**. It pr
 - **Interactive Nuance:** Subtle, purposeful motion that enhances rather than distracts.
 
 ## 🚀 Key Features
-- **Custom i18n Engine:** A lightweight, vanilla JavaScript translation system supporting English and Spanish.
-- **Interactive Motion:** Smooth, scroll-triggered animations powered by **GSAP**.
+- **Bilingual, statically rendered pages:** English lives at `/` (`index.html`); Spanish is pre-rendered at `/es/` from `locales/es.json`, with reciprocal `hreflang`, self-referencing canonicals and localized metadata.
+- **Custom i18n runtime:** A tiny vanilla JavaScript module loads only the active page's locale file for dynamic UI strings (menu labels, contact form feedback) — no client-side page translation, no language flicker.
+- **Interactive Motion:** Smooth, scroll-triggered animations powered by self-hosted **GSAP** (with ScrollTrigger).
 - **Dark Mode:** A refined theme system with manual override and system preference detection.
-- **Accessible by Default:** Keyboard-friendly menu, visible focus states, reduced motion support and bilingual form feedback.
-- **Performance-minded:** Optimized WebP assets, no icon font, no build step and a lean static payload.
+- **Accessible by Default:** Keyboard-friendly dialog menu, visible focus states, reduced motion support and bilingual form feedback.
+- **Performance-minded:** Optimized WebP assets, self-hosted variable fonts with `font-display: swap`, no icon font and a lean static payload.
 - **Open Source Showcase:** Integrated GitHub connectivity for featured projects.
 - **Responsive Architecture:** Fluid layouts designed to be readable across all viewport scales.
 
 ## 🛠️ Tech Stack
 - **Languages:** HTML5, CSS3 (Custom Properties), JavaScript (ES6+).
-- **Libraries:** [GSAP](https://greensock.com/gsap/) (ScrollTrigger), [Lucide](https://lucide.dev/) icons inlined as SVG.
-- **Tools:** No build step. The site is served as static files.
+- **Libraries:** [GSAP](https://greensock.com/gsap/) (ScrollTrigger), icons inlined as SVG.
+- **Tools:** Node.js (build script only, no dependencies) and static files. Run `npm run build` after editing copy to regenerate `es/index.html` and `sitemap.xml`.
 
 ## 📂 Project Structure
 ```text
-├── assets/         # Optimized webp images, fonts and social preview
-├── locales/        # i18n JSON translation files
-├── i18n.js         # Custom translation engine
-├── script.js       # Main interactive logic
-├── styles.css      # Swiss Design system & variables
-├── index.html      # Semantic document structure
-├── sitemap.xml     # Single-page sitemap
-└── robots.txt      # Crawler rules and sitemap reference
+├── assets/
+│   ├── fonts/       # Self-hosted Inter & Geist Mono (woff2) + custom display font
+│   ├── images/      # Optimized webp images, favicon and social preview
+│   └── vendor/      # Self-hosted GSAP + ScrollTrigger
+├── locales/         # en.json / es.json translations, metadata and schema strings
+├── scripts/
+│   └── build.mjs    # Zero-dependency build: es/index.html + sitemap.xml + validations
+├── es/
+│   └── index.html   # Generated Spanish page (do not edit by hand)
+├── i18n.js          # Loads the active locale for runtime strings (t())
+├── script.js        # Main interactive logic + GA4 contact event
+├── styles.css       # Swiss Design system, variables and @font-face
+├── index.html       # English page (source template with data-i18n keys)
+├── sitemap.xml      # Generated sitemap with en/es hreflang alternates
+├── robots.txt       # Crawler rules and sitemap reference
+└── package.json     # npm run build / npm run serve
 ```
 
 ## ⌨️ Development
-Clone the repository and serve the root directory using any local server (like VS Code's Live Server):
+Clone the repository, make sure you have Node.js 18+ and serve the root directory with any static server:
 
 ```bash
 git clone https://github.com/Mendiak/portfolio.git
 cd portfolio
-python -m http.server 8000
+npm run build      # after editing index.html, locales/*.json or adding content
+npm run serve      # or: python -m http.server 8000
 ```
+
+Then open `http://localhost:8000/` (English) or `http://localhost:8000/es/` (Spanish).
+
+### Editing copy or metadata
+1. Edit the English copy/markup in `index.html` (elements carry `data-i18n` / `data-i18n-attr` keys).
+2. Mirror the text in `locales/en.json` (runtime strings + validation) and translate it in `locales/es.json` (also holds `meta` and `schema` strings for the Spanish page).
+3. Run `npm run build`. The script translates the Spanish page, strips the `data-i18n` attributes, rewrites asset paths for `/es/`, localizes JSON-LD, regenerates `sitemap.xml` with today's `lastmod` (or pass `--lastmod=YYYY-MM-DD`) and fails on missing translations, broken local references or SEO regressions (title/description length warnings, multiple H1s, missing alt text, missing hreflang/canonical).
+
+### SEO / analytics notes
+- Canonical English URL: `https://mendiak.github.io/portfolio/` — Spanish: `https://mendiak.github.io/portfolio/es/`. Keep `hreflang` pairs in both HTML pages and in `sitemap.xml` in sync.
+- After deploying, resubmit `sitemap.xml` in Google Search Console if URLs changed.
+- The contact form fires a `contact_submit` GA4 event on success; mark it as a key event in GA4 Admin → Events.
 
 ## 📄 License
 This project is open-source and available under the [MIT License](./LICENSE).
