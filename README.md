@@ -16,33 +16,34 @@ This project is an exploration of the **International Typographic Style**. It pr
 ## 🚀 Key Features
 - **Bilingual, statically rendered pages:** English lives at `/` (`index.html`); Spanish is pre-rendered at `/es/` from `locales/es.json`, with reciprocal `hreflang`, self-referencing canonicals and localized metadata.
 - **Custom i18n runtime:** A tiny vanilla JavaScript module loads only the active page's locale file for dynamic UI strings (menu labels, contact form feedback) — no client-side page translation, no language flicker.
-- **Interactive Motion:** Smooth, scroll-triggered animations powered by self-hosted **GSAP** (with ScrollTrigger).
+- **Interactive Motion:** Smooth, scroll-triggered reveals and hero animation built with CSS transitions and a small `IntersectionObserver` script (no animation library, respects `prefers-reduced-motion`).
 - **Dark Mode:** A refined theme system with manual override and system preference detection.
-- **Accessible by Default:** Keyboard-friendly dialog menu, visible focus states, reduced motion support and bilingual form feedback.
-- **Performance-minded:** Optimized WebP assets, self-hosted variable fonts with `font-display: swap`, no icon font and a lean static payload.
+- **Accessible by Default:** Keyboard-friendly dialog menu, visible focus states, accessible color contrast, reduced motion support and bilingual form feedback.
+- **Performance-minded:** Optimized WebP assets, self-hosted variable fonts with `font-display: swap`, analytics loaded after first interaction/idle, no icon font and a lean static payload.
 - **Open Source Showcase:** Integrated GitHub connectivity for featured projects.
 - **Responsive Architecture:** Fluid layouts designed to be readable across all viewport scales.
 
 ## 🛠️ Tech Stack
 - **Languages:** HTML5, CSS3 (Custom Properties), JavaScript (ES6+).
-- **Libraries:** [GSAP](https://greensock.com/gsap/) (ScrollTrigger), icons inlined as SVG.
+- **Motion:** Native CSS animations + `IntersectionObserver` (no third-party animation runtime).
+- **Analytics:** GA4 via `gtag.js`, deferred until first interaction or 5s after load to keep the main thread free during load.
 - **Tools:** Node.js (build script only, no dependencies) and static files. Run `npm run build` after editing copy to regenerate `es/index.html` and `sitemap.xml`.
 
 ## 📂 Project Structure
 ```text
 ├── assets/
 │   ├── fonts/       # Self-hosted Inter & Geist Mono (woff2) + custom display font
-│   ├── images/      # Optimized webp images, favicon and social preview
-│   └── vendor/      # Self-hosted GSAP + ScrollTrigger
+│   └── images/      # Optimized webp images, favicon and social preview
 ├── locales/         # en.json / es.json translations, metadata and schema strings
 ├── scripts/
 │   └── build.mjs    # Zero-dependency build: es/index.html + sitemap.xml + validations
 ├── es/
 │   └── index.html   # Generated Spanish page (do not edit by hand)
 ├── i18n.js          # Loads the active locale for runtime strings (t())
-├── script.js        # Main interactive logic + GA4 contact event
-├── styles.css       # Swiss Design system, variables and @font-face
+├── script.js        # Main interactive logic, scroll reveals + GA4 contact event
+├── styles.css       # Swiss Design system, variables, @font-face and reveal motion
 ├── index.html       # English page (source template with data-i18n keys)
+├── 404.html         # Branded not-found page (noindex) linking to both languages
 ├── sitemap.xml      # Generated sitemap with en/es hreflang alternates
 ├── robots.txt       # Crawler rules and sitemap reference
 └── package.json     # npm run build / npm run serve

@@ -5,7 +5,8 @@
     "og_title": "Mikel Aramendia · Frontend Developer & UX Designer",
     "og_description": "Portfolio of Mikel Aramendia, frontend developer & UX designer in Barcelona. Projects, UX case studies and experiments with React, Next.js and TypeScript.",
     "twitter_title": "Mikel Aramendia · Frontend Developer & UX Designer",
-    "twitter_description": "Portfolio of Mikel Aramendia, frontend developer & UX designer in Barcelona. Projects, UX case studies and experiments with React, Next.js and TypeScript."
+    "twitter_description": "Portfolio of Mikel Aramendia, frontend developer & UX designer in Barcelona. Projects, UX case studies and experiments with React, Next.js and TypeScript.",
+    "image_alt": "Mikel Aramendia Portfolio - Frontend Developer & UX Designer"
   },
   "nav": {
     "about": "ABOUT ME",

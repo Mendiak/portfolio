@@ -86,77 +86,83 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!themeOverride) applyTheme();
     });
 
-    // --- GSAP Scroll-Triggered Animations ---
-    // Skip everything when GSAP fails to load or the user prefers reduced motion.
-    if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Hero: fade in on load
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1 } });
-        heroTl
-            .from('.hero-name', { opacity: 0, y: 30 })
-            .from('.hero-tagline', { opacity: 0, y: 20 }, '-=0.6');
-
-        // Sections: per-section granular animations
-        const animConfigs = [
+    // --- Scroll-Triggered Reveals (vanilla IntersectionObserver + CSS transitions) ---
+    // Animations are progressive enhancement: without JS (or with reduced motion) content is visible.
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealConfigs = [
             {
                 id: 'about',
-                children: [
-                    { selector: 'h2', from: { opacity: 0, x: -30 } },
-                    { selector: 'p', from: { opacity: 0, y: 15 }, stagger: 0.08 },
-                    { selector: '.about-links a', from: { opacity: 0, y: 10 }, stagger: 0.08 },
-                ]
+                items: [
+                    { selector: 'h2', x: -30 },
+                    { selector: 'p', y: 15, stagger: 0.08 },
+                    { selector: '.about-links a', y: 10, stagger: 0.08 },
+                ],
             },
             {
                 id: 'projects',
-                children: [
-                    { selector: 'h2', from: { opacity: 0, x: -30 } },
-                    { selector: ':scope > p', from: { opacity: 0, y: 15 } },
-                    { selector: '.card', from: { opacity: 0, y: 30 }, stagger: 0.15 },
-                ]
+                items: [
+                    { selector: 'h2', x: -30 },
+                    { selector: ':scope > p', y: 15 },
+                    { selector: '.card', y: 30, stagger: 0.15 },
+                ],
             },
             {
                 id: 'the-lab',
-                children: [
-                    { selector: 'h2', from: { opacity: 0, x: -30 } },
-                    { selector: '.card', from: { opacity: 0, y: 30 }, stagger: 0.1 },
-                ]
+                items: [
+                    { selector: 'h2', x: -30 },
+                    { selector: '.card', y: 30, stagger: 0.1 },
+                ],
             },
             {
                 id: 'ux-studies',
-                children: [
-                    { selector: 'h2', from: { opacity: 0, x: -30 } },
-                    { selector: '.card', from: { opacity: 0, y: 30 }, stagger: 0.1 },
-                ]
+                items: [
+                    { selector: 'h2', x: -30 },
+                    { selector: '.card', y: 30, stagger: 0.1 },
+                ],
             },
             {
                 id: 'contact',
-                children: [
-                    { selector: '.contact-text h2', from: { opacity: 0, x: -30 } },
-                    { selector: '.contact-text p', from: { opacity: 0, y: 15 } },
-                    { selector: '#contact-form input, #contact-form textarea, #contact-form button', from: { opacity: 0, y: 15 }, stagger: 0.08 },
-                ]
+                items: [
+                    { selector: '.contact-text h2', x: -30 },
+                    { selector: '.contact-text p', y: 15 },
+                    { selector: '#contact-form input, #contact-form textarea, #contact-form button', y: 15, stagger: 0.08 },
+                ],
             },
         ];
 
-        animConfigs.forEach(({ id, children }) => {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const element = entry.target;
+                element.classList.add('is-visible');
+                observer.unobserve(element);
+
+                // Drop the inline custom properties and helper classes once the transition ends,
+                // so effects like .card:hover keep their own transition rules.
+                const delay = parseFloat(element.style.getPropertyValue('--reveal-delay')) || 0;
+                window.setTimeout(() => {
+                    element.classList.remove('reveal', 'is-visible');
+                    element.style.removeProperty('--reveal-x');
+                    element.style.removeProperty('--reveal-y');
+                    element.style.removeProperty('--reveal-delay');
+                }, (delay + 0.85) * 1000);
+            });
+        }, { rootMargin: '0px 0px -20% 0px', threshold: 0 });
+
+        revealConfigs.forEach(({ id, items }) => {
             const section = document.getElementById(id);
             if (!section) return;
 
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: section,
-                    start: 'top 80%',
-                    toggleActions: 'play none none none',
-                },
-                defaults: { ease: 'power3.out', duration: 1.0 },
-            });
-
-            children.forEach(({ selector, from, stagger }) => {
-                const targets = section.querySelectorAll(selector);
-                if (targets.length) {
-                    tl.from(targets, { ...from, stagger: stagger || 0 }, 0);
-                }
+            items.forEach(({ selector, x = 0, y = 0, stagger = 0 }) => {
+                section.querySelectorAll(selector).forEach((element, index) => {
+                    element.style.setProperty('--reveal-x', `${x}px`);
+                    element.style.setProperty('--reveal-y', `${y}px`);
+                    if (stagger) {
+                        element.style.setProperty('--reveal-delay', `${(index * stagger).toFixed(2)}s`);
+                    }
+                    element.classList.add('reveal');
+                    revealObserver.observe(element);
+                });
             });
         });
     }
