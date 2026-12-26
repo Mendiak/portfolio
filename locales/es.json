@@ -85,7 +85,8 @@
     "less_is_more": {
       "title": "Less Is More UI (AI Agent Skill)",
       "description": "Un sistema de diseño CSS y skill para agentes de IA que impone restricciones de diseño modernista durante la generación de frontend. Integra un sistema de tokens CSS semánticos, principios arquitectónicos y antipatrones minimalistas para garantizar que las interfaces generadas por IA sigan siendo atemporales y centradas en el usuario.",
-      "live_example": "Museum of the Essential"
+      "live_example": "Museum of the Essential",
+      "skills_sh": "Instalar skill"
     }
   },
   "ux_studies": {

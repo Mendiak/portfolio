@@ -18,10 +18,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const themeToggleIcon = document.getElementById('theme-toggle-icon');
     const themeToggleIconMobile = document.getElementById('theme-toggle-icon-mobile');
 
-    function getPreferredTheme() {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') return saved;
+    function getSystemTheme() {
         return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+
+    function getStoredTheme() {
+        try {
+            const saved = localStorage.getItem('theme');
+            return saved === 'light' || saved === 'dark' ? saved : null;
+        } catch (error) {
+            return null;
+        }
     }
 
     function setThemeIcon(element, theme) {
@@ -30,30 +37,54 @@ document.addEventListener('DOMContentLoaded', function () {
         if (use) use.setAttribute('href', theme === 'light' ? '#icon-moon' : '#icon-sun');
     }
 
-    function setTheme(theme) {
+    // Two-state toggle: null means "follow system", otherwise the literal override.
+    let themeOverride = getStoredTheme();
+
+    function applyTheme() {
+        const theme = themeOverride ?? getSystemTheme();
+        const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
         const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-        if (theme === 'light') {
-            document.documentElement.setAttribute('data-theme', 'light');
-            if (metaThemeColor) metaThemeColor.setAttribute('content', '#f8f8f8');
-        } else {
-            document.documentElement.removeAttribute('data-theme');
-            if (metaThemeColor) metaThemeColor.setAttribute('content', '#0a0a0a');
-        }
+        if (colorSchemeMeta) colorSchemeMeta.content = themeOverride ?? 'light dark';
+        if (metaThemeColor) metaThemeColor.content = theme === 'light' ? '#f8f8f8' : '#0a0a0a';
         setThemeIcon(themeToggleIcon, theme);
         setThemeIcon(themeToggleIconMobile, theme);
-        localStorage.setItem('theme', theme);
     }
 
     function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        setTheme(current === 'light' ? 'dark' : 'light');
+        const current = themeOverride ?? getSystemTheme();
+        const next = current === 'light' ? 'dark' : 'light';
+        // Only store explicit divergence from the system preference at toggle time.
+        themeOverride = next === getSystemTheme() ? null : next;
+        try {
+            if (themeOverride) {
+                localStorage.setItem('theme', themeOverride);
+            } else {
+                localStorage.removeItem('theme');
+            }
+        } catch (error) {
+            // Storage can be blocked; the scheme still updates for this page view.
+        }
+        applyTheme();
     }
 
     // Init theme (the inline head script already applied it before paint)
-    setTheme(getPreferredTheme());
+    applyTheme();
 
     if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
     if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+
+    // Keep in sync with overrides changed in another tab.
+    window.addEventListener('storage', (event) => {
+        if (event.key === 'theme' || event.key === null) {
+            themeOverride = getStoredTheme();
+            applyTheme();
+        }
+    });
+
+    // Follow system changes while no explicit override is stored.
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+        if (!themeOverride) applyTheme();
+    });
 
     // --- GSAP Scroll-Triggered Animations ---
     // Skip everything when GSAP fails to load or the user prefers reduced motion.
@@ -139,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function createGrid() {
         if (!crossGrid) return;
-        crossGrid.innerHTML = '';
+        crossGrid.replaceChildren();
         const gridWidth = crossGrid.offsetWidth;
         numCols = Math.floor(gridWidth / (crossWidth + gap));
         crossGrid.style.gridTemplateColumns = `repeat(${numCols}, 1fr)`;
@@ -276,8 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     `<h3>${t('contact.success_title', 'Message sent!')}</h3>` +
                     `<p>${t('contact.success_body', 'Mikel will get back to you soon.')}</p>`;
                 success.style.display = 'block';
-                contactForm.innerHTML = '';
-                contactForm.appendChild(success);
+                contactForm.replaceChildren(success);
                 success.focus();
             } catch (error) {
                 submitBtn.textContent = idleLabel;
@@ -291,19 +321,35 @@ document.addEventListener('DOMContentLoaded', function () {
     if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
     // --- Active Nav ---
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                const navLinks = document.querySelectorAll('nav a, .mobile-menu a');
-                const matchingLink = Array.from(navLinks).find(link => link.getAttribute('href') === `#${id}`);
-                if (matchingLink) {
-                    navLinks.forEach(link => link.classList.remove('active'));
-                    matchingLink.classList.add('active');
-                }
-            }
-        });
-    }, { rootMargin: '-55px 0px -50% 0px' });
+    const navLinks = document.querySelectorAll('.nav-list a[href^="#"], .mobile-nav-links a[href^="#"]');
 
-    sections.forEach(section => observer.observe(section));
+    if (typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto')) {
+        const syncAriaCurrent = () => {
+            const currentHrefs = new Set(
+                Array.from(
+                    document.querySelectorAll('.nav-list a:target-current, .mobile-nav-links a:target-current'),
+                    (link) => link.getAttribute('href')
+                )
+            );
+            navLinks.forEach((link) => {
+                link.setAttribute('aria-current', currentHrefs.has(link.getAttribute('href')) ? 'true' : 'false');
+            });
+        };
+        syncAriaCurrent();
+        document.addEventListener('scrollend', syncAriaCurrent);
+    } else {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach(link => {
+                    const isActive = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('target-current', isActive);
+                    link.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+            });
+        }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+
+        sections.forEach(section => observer.observe(section));
+    }
 });

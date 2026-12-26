@@ -15,28 +15,28 @@
    ======================================== */
 
 :root {
-    color-scheme: dark;
+    color-scheme: light dark;
 
-    /* ── Base Colors (Dark / Monochrome + Orange) ── */
-    --color-bg-primary: #0a0a0a;
-    --color-bg-surface: #1a1a1a;
-    --color-bg-elevated: #222222;
-    --color-grey-medium: #3a3a3a;
-    --color-grey-dark: #555555;
+    /* ── Base Colors (Monochrome + Orange, light-dark(light, dark)) ── */
+    --color-bg-primary: light-dark(#f8f8f8, #0a0a0a);
+    --color-bg-surface: light-dark(#ffffff, #1a1a1a);
+    --color-bg-elevated: light-dark(#f0f0f0, #222222);
+    --color-grey-medium: light-dark(#d0d0d0, #3a3a3a);
+    --color-grey-dark: light-dark(#999999, #555555);
 
     /* ── Semantic Text Colors ── */
-    --text-primary: #f5f5f5;
-    --text-secondary: #f5f5f5;
-    --text-accent: #cccccc;
-    --text-link: #cccccc;
-    --text-link-visited: #999999;
+    --text-primary: light-dark(#1a1a1a, #f5f5f5);
+    --text-secondary: light-dark(#333333, #f5f5f5);
+    --text-accent: light-dark(#555555, #cccccc);
+    --text-link: light-dark(#555555, #cccccc);
+    --text-link-visited: light-dark(#888888, #999999);
     --text-error: #ff6b6b;
 
     /* ── UI Component Colors ── */
-    --color-nav-bg: rgba(26, 26, 26, 0.8);
-    --color-grid-overlay: rgba(255, 255, 255, 0.15);
-    --color-border-default: #3a3a3a;
-    --color-border-active: #cccccc;
+    --color-nav-bg: light-dark(rgba(255, 255, 255, 0.85), rgba(26, 26, 26, 0.8));
+    --color-grid-overlay: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.15));
+    --color-border-default: light-dark(#d0d0d0, #3a3a3a);
+    --color-border-active: light-dark(#555555, #cccccc);
 
     /* ── Border & Radius ── */
     --radius-none: 0px;
@@ -123,47 +123,24 @@
 
     /* ── Hero Override Tokens ── */
     --hero-overlay-gradient: linear-gradient(
-        rgba(0, 0, 0, 0.1) 0%,
-        rgba(0, 0, 0, 0.4) 50%,
-        rgba(0, 0, 0, 0.7) 100%
+        light-dark(rgba(255, 255, 255, 0.85), rgba(0, 0, 0, 0.1)) 0%,
+        light-dark(rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.4)) 50%,
+        light-dark(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.7)) 100%
     );
-    --hero-name-color: #ffffff;
-    --hero-tagline-color: rgba(255, 255, 255, 0.65);
-    --hero-tagline-underline: rgba(255, 255, 255, 0.35);
-    --scroll-indicator-color: #ffffff;
-    --section-marker-color: rgba(255, 255, 255, 0.035);
+    --hero-name-color: light-dark(#1a1a1a, #ffffff);
+    --hero-tagline-color: light-dark(rgba(0, 0, 0, 0.6), rgba(255, 255, 255, 0.65));
+    --hero-tagline-underline: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.35));
+    --scroll-indicator-color: light-dark(#555555, #ffffff);
+    --section-marker-color: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.035));
 }
 
-/* ── Light Theme Overrides ── */
-[data-theme="light"] {
+/* Reflect the <meta name="color-scheme"> override in CSS so the cascade follows it. */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
-    --color-bg-primary: #f8f8f8;
-    --color-bg-surface: #ffffff;
-    --color-bg-elevated: #f0f0f0;
-    --color-grey-medium: #d0d0d0;
-    --color-grey-dark: #999999;
-
-    --text-primary: #1a1a1a;
-    --text-secondary: #333333;
-    --text-accent: #555555;
-    --text-link: #555555;
-    --text-link-visited: #888888;
-
-    --color-nav-bg: rgba(255, 255, 255, 0.85);
-    --color-grid-overlay: rgba(0, 0, 0, 0.06);
-    --color-border-default: #d0d0d0;
-    --color-border-active: #555555;
-
-    --hero-overlay-gradient: linear-gradient(
-        rgba(255, 255, 255, 0.85) 0%,
-        rgba(255, 255, 255, 0.5) 50%,
-        rgba(255, 255, 255, 0.1) 100%
-    );
-    --hero-name-color: #1a1a1a;
-    --hero-tagline-color: rgba(0, 0, 0, 0.6);
-    --hero-tagline-underline: rgba(0, 0, 0, 0.2);
-    --scroll-indicator-color: #555555;
-    --section-marker-color: rgba(0, 0, 0, 0.04);
 }
 
 /* Language Switcher Button */
@@ -370,6 +347,12 @@ nav {
     align-items: center;
 }
 
+/* Scrollspy: the native link groups track which fragment target is in view. */
+nav .nav-list,
+.mobile-nav-links {
+    scroll-target-group: auto;
+}
+
 nav .nav-list {
     display: flex;
     flex-direction: row;
@@ -396,8 +379,8 @@ nav .nav-list li a:hover {
     color: var(--text-accent);
 }
 
-/* Active navigation link */
-nav .nav-list li a.active {
+/* Active navigation link (native :target-current, or JS fallback class) */
+nav .nav-list li a:is(:target-current, .target-current) {
     font-weight: var(--font-weight-bold);
     color: var(--text-accent);
     border-bottom: 2px solid var(--color-spotlight);
@@ -552,7 +535,7 @@ nav .nav-list li a:visited {
 
 
 .mobile-nav-links a:hover,
-.mobile-nav-links a.active {
+.mobile-nav-links a:is(:target-current, .target-current) {
     color: var(--text-accent);
 }
 
